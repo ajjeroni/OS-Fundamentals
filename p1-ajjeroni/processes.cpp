@@ -34,8 +34,9 @@ static void spawn_children(int curr_level, int max_level) {
     }
 
     int status;
-    waitpid(left_child, &status, 0);
-    waitpid(right_child, &status, 0);
+    wait(&status);
+    wait(&status);
+
 
 
 }
@@ -62,7 +63,8 @@ int main() {
         exit(0);
     } else {
         int status;
-        waitpid(first, &status, 0);
+        wait(&status);
+
         std::cout << "Original parent done.\n";
         return 0;
     }
